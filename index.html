@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn messy client requests into editable project briefs and follow-up questions.">
+  <title>BriefReady: Project Brief Review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>BriefReady</h1>
+      <p>Paste a client message. See what is agreed and what you still need to ask.</p>
+    </div>
+    <div class="row">
+      <select id="sampleSelect" aria-label="Load a sample request"><option value="">Load sample</option></select>
+      <label title="Needs Ollama on your computer. Falls back to local rules."><input type="checkbox" id="ollamaToggle"> Ollama AI mode</label>
+      <button type="button" id="saveDraftBtn">Save draft</button>
+      <button type="button" id="loadDraftBtn">Load draft</button>
+    </div>
+  </header>
+  <noscript><p>BriefReady needs JavaScript to work.</p></noscript>
+
+  <main>
+    <section>
+      <div class="row spread"><h2>Original request</h2><span id="wordCount" class="muted"></span></div>
+      <textarea id="requestInput" rows="8" aria-label="Client request" placeholder="Paste the client's chat or email here (Ctrl+Enter to analyze)"></textarea>
+      <div class="row">
+        <button type="button" id="analyzeBtn" class="primary">Analyze request</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span id="engineStatus" class="muted" role="status"></span>
+      </div>
+      <div id="highlightBox" class="card hidden">
+        <h3>Highlighted wording</h3>
+        <p id="highlightedText"></p>
+        <span class="tag confirmed">Confirmed</span> <span class="tag unclear">Unclear or vague</span>
+      </div>
+      <div class="card"><h3>Vague words</h3><ul id="vagueList" class="chips"></ul></div>
+    </section>
+
+    <section>
+      <div class="row spread"><h2>Brief and checklist</h2><div id="summary" class="row"></div></div>
+      <div id="checklist"></div>
+      <div class="card">
+        <h3>Questions for the client, in priority order</h3>
+        <ol id="questions"></ol>
+      </div>
+      <div class="row">
+        <button type="button" id="copyBriefBtn" class="primary">Copy brief (Markdown)</button>
+        <button type="button" id="copyPlainBtn">Copy brief (plain text)</button>
+        <button type="button" id="copyQuestionsBtn">Copy client questions</button>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="hidden" role="status"></div>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
